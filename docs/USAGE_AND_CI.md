@@ -89,8 +89,9 @@ repository. **Do not** rely on this gate alone for model validity.
 
 ## What "exact" means here
 
-`normalise()` performs Unicode case folding, then keeps ASCII letter
-and digit sequences matched by `[a-z0-9]+`, joined with single spaces.
+`normalise()` performs Unicode case folding and NFC normalization. It keeps
+letters, numbers and combining marks, replaces other characters with spaces,
+and collapses repeated whitespace. Accented and non-Latin text is preserved.
 
 Consequences:
 
@@ -98,8 +99,8 @@ Consequences:
 - Identical wording with punctuation/case changes is caught.
 - Paraphrases, translations, changed words, spelling mistakes and
   semantic near-duplicates are generally **not** caught.
-- Some non-ASCII text can normalise poorly because the token pattern
-  accepts ASCII alphanumerics only.
+- Accents remain significant: `"café"` and `"cafè"` are different, while
+  composed and decomposed forms of `"café"` compare equal.
 - Group equality does not detect related campaign IDs or indirect
   relationships.
 

@@ -4,14 +4,19 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import re
+import unicodedata
 from collections.abc import Iterator
 from itertools import chain
 from pathlib import Path
 
 
 def normalise(text: str) -> str:
-    return " ".join(re.findall(r"[a-z0-9]+", text.casefold()))
+    text = unicodedata.normalize("NFC", text.casefold())
+    words = "".join(
+        char if char.isalnum() or unicodedata.category(char).startswith("M") else " "
+        for char in text
+    )
+    return " ".join(words.split())
 
 
 def _iter_rows(
